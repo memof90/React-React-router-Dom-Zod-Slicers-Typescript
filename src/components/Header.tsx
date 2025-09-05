@@ -1,15 +1,38 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState, type ChangeEvent } from "react";
 import { NavLink, useLocation } from "react-router-dom";
+import { useAppStore } from "../store/useAppStore";
 
 const Header = () => {
+  const [searchFilters, setSearchFilters] = useState({
+    ingredient: "",
+    category: "",
+  });
   const { pathname } = useLocation();
 
   const isHome = useMemo(() => pathname === "/", [pathname]);
 
-  console.log(isHome);
+  const fetchCategories = useAppStore((state) => state.fetchCategories);
+  const { drinks } = useAppStore((state) => state.categories);
+
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement> | ChangeEvent<HTMLSelectElement>
+  ) => {
+    setSearchFilters({
+      ...searchFilters,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  useEffect(() => {
+    fetchCategories();
+  }, [fetchCategories]);
 
   return (
-    <header className={isHome ? 'bg-[url(/bg.jpg)] bg-center bg-cover' : 'bg-slate-800'}>
+    <header
+      className={
+        isHome ? "bg-[url(/bg.jpg)] bg-center bg-cover" : "bg-slate-800"
+      }
+    >
       <div className="mx-auto container px-5 py-16">
         <div className="flex justify-between items-center">
           <div>
@@ -54,6 +77,8 @@ const Header = () => {
                 id="ingredient"
                 className="p-3 w-full bg-white rounded-lg focus:outline-none"
                 placeholder="Name or Ingredient "
+                onChange={handleChange}
+                value={searchFilters.ingredient}
               />
             </div>
             <div className="space-y-4">
@@ -62,17 +87,31 @@ const Header = () => {
                 className="block text-white uppercase font-extrabold text-lg"
               >
                 {" "}
-               Category
+                Category
               </label>
               <select
                 name="category"
                 id="category"
                 className="p-3 w-full bg-white rounded-lg focus:outline-none"
+                onChange={handleChange}
+                value={searchFilters.category}
               >
                 <option value="">-- Selected --</option>
+                {drinks.map((category) => (
+                  <option
+                    value={category.strCategory}
+                    key={category.strCategory}
+                  >
+                    {category.strCategory}
+                  </option>
+                ))}
               </select>
             </div>
-            <input type="submit" value="Searching recipes" className="cursor-pointer bg-orange-600 hover:bg-orange-700 text-white font-extrabold w-full p-2 rounded-lg uppercase" />
+            <input
+              type="submit"
+              value="Searching recipes"
+              className="cursor-pointer bg-orange-600 hover:bg-orange-700 text-white font-extrabold w-full p-2 rounded-lg uppercase"
+            />
           </form>
         )}
       </div>

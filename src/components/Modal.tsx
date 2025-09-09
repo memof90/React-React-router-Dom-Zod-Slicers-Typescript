@@ -85,6 +85,21 @@ export default function Modal() {
                     Instrucciones
                   </DialogTitle>
                   <p className="text-lg">{selectedRecipie.strInstructions}</p>
+                  <div className="mt-5 flex justify-between gap-4">
+                    <button
+                      type="button"
+                      className="w-full rounded bg-gray-600 p-3 font-bold uppercase text-white shadow hover:bg-gray-500"
+                      onClick={() => closeModal()}
+                    >
+                      Close
+                    </button>
+                    <button
+                      type="button"
+                      className="w-full rounded bg-orange-600 p-3 font-bold uppercase text-white shadow hover:bg-orange-500"
+                    >
+                      Add to Favorites
+                    </button>
+                  </div>
                 </DialogPanel>
               </TransitionChild>
             </div>

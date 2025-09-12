@@ -6,6 +6,7 @@ export type FavoritesSliceType = {
   favorites: RecipeById[];
   handleClickFavorites: (recipe: RecipeById) => void;
   isFavoriteExist: (id: RecipeById['idDrink']) => boolean;
+  loadFormLocalStorage: () => void;
 };
 
 export const createFavoritesSlice: StateCreator<FavoritesSliceType> = (
@@ -30,8 +31,17 @@ export const createFavoritesSlice: StateCreator<FavoritesSliceType> = (
       }));
     }
      getState().closeModal();
+     localStorage.setItem('favorites', JSON.stringify(get().favorites))
   },
   isFavoriteExist: (id) => {
     return get().favorites.some((favorite) => favorite.idDrink === id)
+  },
+  loadFormLocalStorage: () => {
+    const storageFavorites = localStorage.getItem('favorites')
+    if(storageFavorites) {
+        set({
+            favorites: JSON.parse(storageFavorites)
+        })
+    }
   }
 });

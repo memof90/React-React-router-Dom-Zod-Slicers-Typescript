@@ -13,6 +13,8 @@ export default function Modal() {
   const modal = useAppStore((state) => state.modal);
   const closeModal = useAppStore((state) => state.closeModal);
   const selectedRecipie = useAppStore((state) => state.selectedRecipie);
+  const handleClickFavorites = useAppStore((state) => state.handleClickFavorites);
+  const isFavoriteExist = useAppStore((state) => state.isFavoriteExist);
 
   const renderIngredients = () => {
     const ingredients: JSX.Element[] = [];
@@ -96,8 +98,9 @@ export default function Modal() {
                     <button
                       type="button"
                       className="w-full rounded bg-orange-600 p-3 font-bold uppercase text-white shadow hover:bg-orange-500"
+                      onClick={() => handleClickFavorites(selectedRecipie)}
                     >
-                      Add to Favorites
+                      {isFavoriteExist(selectedRecipie.idDrink) ? "Remove to favorites" :  "Add to Favorites"}
                     </button>
                   </div>
                 </DialogPanel>
